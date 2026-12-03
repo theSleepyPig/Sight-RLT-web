@@ -15,7 +15,7 @@ const base = process.env.PREVIEW_URL || 'http://127.0.0.1:8765/';
     page.on('response', r => {if(r.status() >= 400) errors.push(`${r.status()} ${r.url()}`);});
     let release;
     const gate = new Promise(resolve => {release = resolve;});
-    await page.route('**/assets/videos/hero/cable.mp4', async route => {
+    await page.route('**/assets/videos/hero/cable*.mp4', async route => {
       await gate;
       await route.continue();
     });
@@ -49,7 +49,7 @@ const base = process.env.PREVIEW_URL || 'http://127.0.0.1:8765/';
     const switching = await browser.newPage({viewport:{width:1440,height:1000}});
     let releaseSecond;
     const secondGate = new Promise(resolve => {releaseSecond = resolve;});
-    await switching.route('**/assets/videos/hero/cable.mp4', async route => {
+    await switching.route('**/assets/videos/hero/cable*.mp4', async route => {
       await secondGate;
       await route.continue();
     });
