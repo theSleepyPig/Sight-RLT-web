@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Sight-RLT combines hidden pooling, Action-Q, and context-conditioned late fusion for lightweight online reinforcement learning with frozen vision-language-action models.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Sight-RLT · Control-Oriented RL Tokens</title>
+  <script>
+    // A homepage reload starts at the title. History traversal keeps its usual position.
+    if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      history.scrollRestoration = 'manual';
+      window.addEventListener('pageshow', () => {
+        requestAnimationFrame(() => {
+          if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
+          history.scrollRestoration = 'auto';
+        });
+      }, { once: true });
+    }
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261125-citation-nav">
+  <script src="app.js?v=20261125-citation-nav" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="top-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top" aria-label="Sight-RLT home"><span class="brand-sight" aria-hidden="true">S<span class="brand-i">ı</span>ght</span><span class="brand-rlt" aria-hidden="true">-RLT</span></a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a><a href="#method">Method</a><a href="#real-robot">Real robot</a><a href="#simulation">ManiSkill-Fine</a><a href="#analysis">Analysis</a><a href="#citation">Citation</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="trial-strip" id="top">
+      <video muted loop playsinline disablepictureinpicture preload="none" poster="assets/videos/trial-strip/staggered-19.webp" data-src="assets/videos/trial-strip/staggered-19.mp4" aria-label="95 Sight-RLT runs: 30 each for Cable, Charger and Block, plus five whiteboard wiping runs."></video>
+    </div>
+
+    <header class="hero wrap robot-demos">
+      <div class="hero-copy">
+        <h1 aria-label="Sight-RLT"><span class="brand-sight" aria-hidden="true">S<span class="brand-i">ı</span>ght</span><span class="brand-rlt" aria-hidden="true">-RLT</span></h1>
+        <h2 class="paper-title">Control-Oriented RL Tokens<br class="desktop-break"> from Vision-Language-Action Models</h2>
+        <p class="paper-authors">
+          <span>Zixuan Huang<sup>1</sup>,</span>
+          <span>Yanxiang Ma<sup>2</sup>,</span>
+          <span>Jianyuan Guo<sup>1</sup>,</span>
+          <span>Jiaqi Liu<sup>2</sup>,</span>
+          <span>Leyang Wang<sup>3</sup>,</span>
+          <span>Jiahang Bai<sup>3</sup>,</span>
+          <span>Ze Chen<sup>3</sup>,</span>
+          <span>Kaixin Liu<sup>3,†</sup>,</span>
+          <span>Erjin Zhou<sup>3</sup>,</span>
+          <span>Chang Xu<sup>2,†</sup></span>
+        </p>
+        <p class="paper-affiliations">
+          <span><sup>1</sup> City University of Hong Kong</span>
+          <span><sup>2</sup> University of Sydney</span>
+          <span><sup>3</sup> Dexmal</span>
+          <span><sup>†</sup> Corresponding authors</span>
+        </p>
+        <div class="hero-actions">
+          <button class="button coming-soon" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg> Paper <span>Coming soon</span></button>
+          <button class="button coming-soon" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg> Code <span>Coming soon</span></button>
+          <a class="button secondary" href="#real-robot">Real robot comparison <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="demo-backdrop demo-backdrop-left">
+        <div class="demo-wing demo-wing-left">
+          <figure class="demo-cable">
+            <video autoplay loop muted playsinline disablepictureinpicture poster="assets/videos/Cable/Sight-RLT/left_wrist.webp" src="assets/videos/Cable/Sight-RLT/left_wrist.mp4" aria-label="Sight-RLT: Cable"></video>
+            <span class="demo-speed" aria-label="Double speed">2×</span>
+            <figcaption>Cable</figcaption>
+          </figure>
+          <figure class="demo-charger">
+            <video autoplay loop muted playsinline disablepictureinpicture poster="assets/videos/Charger/Sight-RLT/right_wrist.webp" src="assets/videos/Charger/Sight-RLT/right_wrist.mp4" aria-label="Sight-RLT: Charger"></video>
+            <span class="demo-speed" aria-label="Double speed">2×</span>
+            <figcaption>Charger</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="demo-backdrop demo-backdrop-right">
+        <div class="demo-wing demo-wing-right">
+          <figure class="demo-block">
+            <video autoplay loop muted playsinline disablepictureinpicture poster="assets/videos/Block/Sight-RLT/right_wrist.webp" src="assets/videos/Block/Sight-RLT/right_wrist.mp4" aria-label="Sight-RLT: Block"></video>
+            <span class="demo-speed" aria-label="Double speed">2×</span>
+            <figcaption>Block</figcaption>
+          </figure>
+          <figure class="demo-whiteboard">
+            <video autoplay loop muted playsinline disablepictureinpicture poster="assets/videos/Whiteboard/Sight-RLT/left_wrist.webp" src="assets/videos/Whiteboard/Sight-RLT/left_wrist.mp4" aria-label="Sight-RLT: Whiteboard wiping"></video>
+            <span class="demo-speed" aria-label="Double speed">2×</span>
+            <figcaption>Whiteboard wiping</figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+
+    <section class="overview wrap" id="overview" aria-labelledby="overview-title">
+      <h2 class="sr-only" id="overview-title">At a glance</h2>
+      <figure class="readout-intuition">
+        <h3>Why do we need <em>control readouts</em>?</h3>
+        <div class="intuition-panel">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/images/readout-intuition-stacked.svg">
+            <img src="assets/images/readout-intuition.svg" width="1310" height="500" alt="Final-layer VLA attention on PEG, Charger and Cable. Gold lines connect examples of highly attended boundary patches to hidden pooling. Violet lines connect patches near the gripper or object to Action-Q. The teaser shows both readouts feeding late fusion.">
+          </picture>
+          <a class="teaser-original" href="assets/images/teaser.svg" target="_blank" rel="noopener" aria-label="Open the original Sight-RLT teaser at full resolution"></a>
+        </div>
+        <figcaption>
+          <p class="attention-caption"><strong>Patch attention.</strong> Darker blue indicates higher mean attention in the final layer of the frozen VLA. Across PEG, Charger and Cable, many highly attended patches lie along image borders or in padding. A few overlap the gripper or the object.</p>
+          <div class="intuition-keys">
+            <p><strong>Hidden pooling.</strong> Changes in object–target alignment may register across feature channels. We average each channel over all valid tokens to retain this global signal.</p>
+            <p><strong>Action-Q.</strong> A small offset at the gripper can call for a different correction. Queries trained on demonstration actions can give local cues more weight within each view.</p>
+          </div>
+        </figcaption>
+      </figure>
+      <section class="overview-results" aria-labelledby="overview-results-title">
+        <h3 id="overview-results-title">Overall success rate</h3>
+        <div class="success-panels">
+          <img src="assets/images/success-seen.svg" width="324" height="192" alt="ManiSkill-Fine seen. RLT 50.57%, Sight-RLT 61.84%. Gain of 11.27 percentage points.">
+          <img src="assets/images/success-unseen.svg" width="324" height="192" alt="ManiSkill-Fine unseen. RLT 31.98%, Sight-RLT 40.52%. Gain of 8.54 percentage points.">
+          <img src="assets/images/success-real.svg" width="324" height="192" alt="Real-world manipulation. RLT 53.3%, Sight-RLT 67.8%. Gain of 14.5 percentage points based on the reported rates.">
+        </div>
+      </section>
+      <div class="intro-copy">
+        <h2>Abstract</h2>
+        <p>Vision-language-action (VLA) models provide a foundation for lightweight online reinforcement learning in fine manipulation. However, reconstructing their hidden features does not guarantee that control-relevant information is preserved, and a lightweight controller must also learn to use the resulting readouts effectively. To address these challenges, we propose Sight-RLT, a framework for extracting and aggregating control-relevant readouts from frozen VLA features. Hidden pooling serves as our primary readout, exposing the mean response of each original VLA feature channel without additional readout training. We complement hidden pooling with Action-Q, which uses demonstration actions to learn scoped token-wise attention and emphasize local cues that global averaging can dilute. To enable effective joint use of these readouts, we develop context-conditioned late fusion in the actor and critics. Each branch processes its readout with the same control context before fusion. To support controlled comparisons, we introduce ManiSkill-Fine, a simulation suite for evaluating online policy improvement in visual fine manipulation. Sight-RLT achieves state-of-the-art performance on ManiSkill tasks and ManiSkill-Fine, where relative improvements over RLT reach 22.3% on seen initializations and 26.7% on unseen initializations. Real-world experiments, ablation studies, and geometry probes further support the effectiveness of our readouts and fusion design across diverse manipulation tasks.</p>
+      </div>
+    </section>
+
+    <section class="band section" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="section-heading"><h2 id="method-title">Method</h2></div>
+        <figure class="architecture-figure">
+          <a class="figure-link" href="assets/images/architecture.svg" target="_blank" rel="noopener" aria-label="Open the complete Sight-RLT architecture figure">
+            <img src="assets/images/architecture.webp" width="2200" height="779" alt="Frozen VLA features feed hidden pooling and Action-Q; separate context-conditioned branches fuse in the second layer of the actor and twin critics." loading="lazy">
+            <span class="expand-label" aria-hidden="true">View figure ↗</span>
+          </a>
+          <figcaption>During online RL, only the actor and critics are updated. The VLA and Action-Q remain frozen.</figcaption>
+        </figure>
+        <div class="method-steps">
+          <article><h3 class="pooling-title">Hidden pooling</h3><p>Average each VLA feature channel over valid image, prompt, and state tokens. Hidden pooling needs no additional readout training.</p></article>
+          <article><h3 class="action-q-title">Action-Q</h3><p>Learn separate summaries of camera views and the full prefix using demonstration actions. Scoped attention complements the global average.</p></article>
+          <article><h3>Late fusion</h3><p>First condition each branch on robot state and the action chunk. Then combine their outputs in the second hidden layer for control and value estimation.</p></article>
+        </div>
+        <details class="method-detail" open>
+          <summary><span>Readout architecture</span><span class="details-icon" aria-hidden="true"></span></summary>
+          <div class="readout-detail">
+            <a href="assets/images/readouts.svg" target="_blank" rel="noopener"><img src="assets/images/readouts.webp" width="1874" height="1600" alt="Readout diagram: channel means alongside four scoped queries, trained with an offline action flow head." loading="lazy"></a>
+            <div><h3>Query scopes</h3><p>In the three-view setting, three queries summarize individual camera views and a fourth reads the full prefix. In the two-view setting, a dedicated prompt/state query keeps the readout width fixed. Hidden pooling keeps the original feature-channel coordinates accessible.</p><p>Action-Q is trained offline with an auxiliary flow head. That head is discarded before online RL.</p></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="real-robot" aria-labelledby="real-title">
+      <div class="wrap real-wrap">
+        <div class="section-heading"><h2 id="real-title">Real-world manipulation</h2></div>
+        <div class="real-toolbar"><div class="segmented" role="tablist" aria-label="Real-world task">
+          <button id="tab-cable" role="tab" aria-selected="true" aria-controls="video-panel" data-task="cable">Cable</button>
+          <button id="tab-charger" role="tab" aria-selected="false" aria-controls="video-panel" tabindex="-1" data-task="charger">Charger</button>
+          <button id="tab-block" role="tab" aria-selected="false" aria-controls="video-panel" tabindex="-1" data-task="block">Block</button>
+          <button id="tab-all" role="tab" aria-selected="false" aria-controls="video-panel" tabindex="-1" data-task="all">All eval</button>
+        </div><div class="playback-controls"><button id="play-all" type="button" hidden>Play</button><button id="restart-all" type="button">Reset all</button></div></div>
+        <p id="playback-status" class="playback-status" role="status" aria-live="polite"></p>
+        <div id="video-panel" role="tabpanel" aria-labelledby="tab-cable" tabindex="0">
+          <div id="all-eval-options" class="eval-toolbar" hidden>
+            <div class="eval-task-picker" role="group" aria-label="Full evaluation task">
+              <button type="button" data-eval-task="cable" aria-pressed="true">Cable</button>
+              <button type="button" data-eval-task="charger" aria-pressed="false">Charger</button>
+              <button type="button" data-eval-task="block" aria-pressed="false">Block</button>
+            </div>
+            <span>30 trials × 3 methods · <span class="outcome-icon success-icon" aria-hidden="true">✓</span> Success / <span class="outcome-icon" aria-hidden="true">×</span> Failure</span>
+          </div>
+          <div class="video-grid" id="video-grid"></div>
+        </div>
+        <p class="video-note" id="video-note">Selected episodes at recorded speed. Camera views may differ by a few frames.</p>
+        <div class="results-header"><h3>Real-world success rates (%)</h3></div>
+        <div class="table-scroll" id="real-table"></div>
+        <section class="whiteboard-comparison" aria-labelledby="additional-try">
+          <h3 id="additional-try">Additional try</h3>
+          <p class="whiteboard-task">Whiteboard wiping</p>
+          <div class="whiteboard-pair">
+            <figure>
+              <figcaption class="video-label"><b>π₀.₅ · SFT</b><span class="trial-outcome"><span class="outcome-icon" aria-hidden="true">×</span>Failure</span></figcaption>
+              <video controls autoplay loop muted playsinline preload="none" width="960" height="810" poster="assets/videos/Whiteboard/SFT_pi0.5/episode-03-three-views.webp" src="assets/videos/Whiteboard/SFT_pi0.5/episode-03-three-views.mp4" aria-label="SFT whiteboard wiping, global and both wrist cameras"></video>
+            </figure>
+            <figure class="trial-success">
+              <figcaption class="video-label"><b>Sight-RLT</b><span class="trial-outcome"><span class="outcome-icon" aria-hidden="true">✓</span>Success</span></figcaption>
+              <video controls autoplay loop muted playsinline preload="none" width="960" height="810" poster="assets/videos/Whiteboard/Sight-RLT/episode-03-three-views.webp" src="assets/videos/Whiteboard/Sight-RLT/episode-03-three-views.mp4" aria-label="Sight-RLT whiteboard wiping, global and both wrist cameras"></video>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="band section" id="simulation" aria-labelledby="simulation-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="simulation-title">ManiSkill-Fine <span class="benchmark-label">New benchmark</span></h2>
+          <p class="lead">We introduce four simulation tasks for evaluating VLA-RL in fine manipulation, from assembly with <strong>1–3&nbsp;mm clearances</strong> to stable placement.</p>
+        </div>
+        <div class="task-gallery">
+          <figure><video autoplay loop muted playsinline disablepictureinpicture preload="none" poster="assets/videos/simulation/sight-peg.webp" src="assets/videos/simulation/sight-peg.mp4" aria-label="Successful Sight-RLT rollout on PEG, main camera"></video><figcaption><b>PEG</b><span>Horizontal peg insertion</span></figcaption></figure>
+          <figure><video autoplay loop muted playsinline disablepictureinpicture preload="none" poster="assets/videos/simulation/sight-kit.webp" src="assets/videos/simulation/sight-kit.mp4" aria-label="Successful Sight-RLT rollout on KIT, main camera"></video><figcaption><b>KIT</b><span>Shape insertion</span></figcaption></figure>
+          <figure><video autoplay loop muted playsinline disablepictureinpicture preload="none" poster="assets/videos/simulation/sight-lift.webp" src="assets/videos/simulation/sight-lift.mp4" aria-label="Successful Sight-RLT rollout on LIFT, main camera"></video><figcaption><b>LIFT</b><span>Stable placement</span></figcaption></figure>
+          <figure><video autoplay loop muted playsinline disablepictureinpicture preload="none" poster="assets/videos/simulation/sight-charger.webp" src="assets/videos/simulation/sight-charger.mp4" aria-label="Successful Sight-RLT rollout on CHARGER, main camera"></video><figcaption><b>CHARGER</b><span>Two-pin plug insertion</span></figcaption></figure>
+        </div>
+        <p class="table-note task-source">Successful Sight-RLT evaluation rollouts, shown from the main camera.</p>
+        <div class="results-header"><h3>Success rates (%)</h3></div>
+        <div class="segmented" role="tablist" aria-label="Simulation benchmark">
+          <button id="tab-seen" role="tab" aria-selected="true" aria-controls="simulation-panel" data-benchmark="seen">Seen</button>
+          <button id="tab-unseen" role="tab" aria-selected="false" aria-controls="simulation-panel" tabindex="-1" data-benchmark="unseen">Unseen</button>
+        </div>
+        <div id="simulation-panel" role="tabpanel" aria-labelledby="tab-seen" tabindex="0">
+          <div class="table-scroll" id="simulation-table"></div>
+        </div>
+        <details class="protocol"><summary>Evaluation protocol</summary><p id="simulation-protocol"></p></details>
+      </div>
+    </section>
+
+    <section class="section wrap" id="analysis" aria-labelledby="analysis-title">
+      <div class="section-heading"><h2 id="analysis-title">Analysis</h2></div>
+      <div class="analysis-split">
+        <figure class="probe-figure"><a class="figure-link" href="assets/images/geometry.svg" target="_blank" rel="noopener" aria-label="Open the geometry probe plot at full resolution"><img src="assets/images/geometry.webp" width="2200" height="1281" alt="Ridge and MLP geometry probes compare RLT, pooling, Action-Q, and Sight-RLT across position and rotation errors on four tasks." loading="lazy"><span class="expand-label" aria-hidden="true">View figure ↗</span></a><figcaption>Position and rotation decoding with ridge and MLP probes. Each axis has its own scale. Points farther from the center indicate lower error.</figcaption></figure>
+        <div class="analysis-copy"><h3>Geometry decoding error</h3><p>Mean errors across four tasks and two probe types.</p><dl class="probe-metrics"><div><dt>Position error</dt><dd>8.69 <span>→</span> <b>6.55</b> <small>mm</small></dd></div><div><dt>Rotation error</dt><dd>5.70 <span>→</span> <b>3.05</b> <small>°</small></dd></div></dl><p class="table-note">RLT → Sight-RLT</p></div>
+      </div>
+      <div class="ablation-heading"><h3>Readout and fusion ablation</h3></div>
+      <div class="table-scroll" id="ablation-table"></div>
+    </section>
+
+    <section class="band section" id="citation" aria-labelledby="citation-title">
+      <div class="wrap">
+        <h2 id="citation-title">Citation</h2>
+        <p class="lead">Coming soon</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="wordmark" href="#top" aria-label="Sight-RLT home"><span class="brand-sight" aria-hidden="true">S<span class="brand-i">ı</span>ght</span><span class="brand-rlt" aria-hidden="true">-RLT</span></a><a class="back-top" href="#top">Back to top ↑</a></footer>
+  <noscript><p class="noscript">Please enable JavaScript to view the result tables and task selectors.</p></noscript>
+  <div id="load-error" class="load-error" role="alert" hidden>Result data could not be loaded. Please use the local HTTP preview described in README.md, then reload.</div>
+</body>
+</html>

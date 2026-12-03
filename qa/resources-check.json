@@ -1,0 +1,9 @@
+{
+  "result": "passed",
+  "checks": [
+    "Paper and Code are black disabled Coming soon buttons",
+    "No PDF links remain",
+    "Previous PDF URL returns 404",
+    "Desktop and mobile screenshots refreshed"
+  ]
+}

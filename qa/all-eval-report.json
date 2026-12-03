@@ -1,0 +1,41 @@
+{
+  "result": "passed",
+  "checks": [
+    {
+      "task": "cable",
+      "width": 1920,
+      "height": 1116,
+      "duration": 25.333333,
+      "paused": true,
+      "error": null
+    },
+    {
+      "task": "charger",
+      "width": 1920,
+      "height": 1116,
+      "duration": 26.25,
+      "paused": true,
+      "error": null
+    },
+    {
+      "task": "block",
+      "width": 1920,
+      "height": 1116,
+      "duration": 11.5,
+      "paused": true,
+      "error": null
+    }
+  ],
+  "errors": [],
+  "failures": [],
+  "verification": [
+    "Cable default and required tab ordering",
+    "Lazy overview media loading",
+    "90 trials and correct success counts per task",
+    "Playback, pause, seeking, freeze-frame endpoint and reset",
+    "Old videos released on switching",
+    "Keyboard tab navigation",
+    "No responsive overflow at 320/390/768/1440",
+    "No JavaScript errors, failed HTTP requests or external requests"
+  ]
+}

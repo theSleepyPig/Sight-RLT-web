@@ -1,0 +1,36 @@
+{
+  "result": "passed",
+  "timestamp": "2026-11-19T16:51:41.784Z",
+  "viewports": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320
+    }
+  ],
+  "checks": [
+    "All simulation table cells match results.json",
+    "All real-task tabs show verified trial identifiers and outcomes",
+    "All nine method/task slots render real videos",
+    "Tab keyboard navigation",
+    "Method detail expand/collapse",
+    "All images decoded",
+    "All local figure links return HTTP 200",
+    "No page-level horizontal overflow at 320/390/768/1440px",
+    "No JavaScript errors, failed responses, or external requests"
+  ],
+  "errors": [],
+  "failures": [],
+  "external": []
+}
