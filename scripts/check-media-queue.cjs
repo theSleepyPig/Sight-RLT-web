@@ -23,17 +23,22 @@ const base = process.env.PREVIEW_URL || 'http://127.0.0.1:8765/';
     await page.waitForSelector('#video-grid video');
     await page.waitForTimeout(700);
     assert.ok(requests.length >= 4);
-    assert.ok(requests.every(url => url.includes('/hero/')), 'Only hero videos should start initially');
+    assert.ok(requests.every(url => url.includes('/hero/') || url.includes('/trial-strip/')),
+      'Only first-screen videos should start initially');
+    await page.waitForFunction(() => {
+      const video = document.querySelector('.trial-strip video');
+      return video.currentTime > .1 && !video.paused;
+    });
     assert.equal(await page.locator('#video-grid video[src]').count(), 0);
     release();
     await page.waitForFunction(() => [...document.querySelectorAll('video')].every(v =>
       v.hasAttribute('src') && v.readyState >= 2), {timeout:45000});
     assert.equal(await page.evaluate(() => scrollY), 0, 'All sections preload without scrolling');
-    const batches = ['/hero/', '/trial-strip/', '/multiview/', '/Whiteboard/', '/simulation/'];
+    const batches = [['/hero/', '/trial-strip/'], ['/multiview/'], ['/Whiteboard/'], ['/simulation/']];
     const firstRequests = [...new Set(requests)];
     for (let i = 1; i < batches.length; i++) {
-      const previous = firstRequests.map((u,j) => u.includes(batches[i-1]) ? j : -1).filter(j => j >= 0);
-      const next = firstRequests.findIndex(u => u.includes(batches[i]));
+      const previous = firstRequests.map((u,j) => batches[i-1].some(part => u.includes(part)) ? j : -1).filter(j => j >= 0);
+      const next = firstRequests.findIndex(u => batches[i].some(part => u.includes(part)));
       assert.ok(previous.length && next > Math.max(...previous), `Loading order: ${batches[i]}`);
     }
     assert.ok(await page.locator('.robot-demos video').evaluateAll(vs =>
@@ -58,7 +63,8 @@ const base = process.env.PREVIEW_URL || 'http://127.0.0.1:8765/';
     await switching.waitForFunction(() => [...document.querySelectorAll('.task-gallery video')].every(v => v.readyState >= 2), {timeout:45000});
     assert.ok(await switching.evaluate(() => window.oldComparison.every(v => !v.isConnected && !v.hasAttribute('src'))));
     console.log(JSON.stringify({result:'passed', batches, checks:[
-      'Only four hero videos load while the first batch is pending',
+      'Only first-screen videos load while the first batch is pending',
+      'Background plays without waiting for a stalled hero video',
       'Every later batch loads in order without scrolling',
       'Hero playback remains muted, looping and 2x',
       'Task selection bypasses the queue without reviving stale videos',

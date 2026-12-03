@@ -318,8 +318,9 @@ async function init() {
     video.defaultPlaybackRate = 2;
     video.playbackRate = 2;
   });
-  queueVideoBatch([...document.querySelectorAll('.robot-demos video')], () => {});
-  queueVideoBatch([$('.trial-strip video')], activateTrialStrip);
+  // The small background belongs to the first screen too; do not make it
+  // wait for all four hero recordings to finish buffering.
+  queueVideoBatch([...document.querySelectorAll('.robot-demos video'), $('.trial-strip video')], activateTrialStrip);
   try {
     [results, videos] = await Promise.all(['data/results.json', 'data/videos.json'].map(async url => {
       const response = await fetch(`${url}?v=20261120-episodes`, {cache: 'no-store'});
