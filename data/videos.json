@@ -1,0 +1,163 @@
+{
+  "tasks": [
+    {
+      "id": "block",
+      "name": "Block",
+      "clips": [
+        {
+          "method": "π₀.₅",
+          "label": "π₀.₅ · SFT",
+          "trial": 30,
+          "outcome": "failure",
+          "src": "assets/videos/multiview/block-sft-display.mp4",
+          "poster": "assets/videos/multiview/block-sft-display.webp",
+          "views": [
+            "global",
+            "left_wrist",
+            "right_wrist"
+          ],
+          "width": 1920,
+          "height": 360,
+          "duration": 42.8
+        },
+        {
+          "method": "RLT",
+          "label": "RLT",
+          "trial": 30,
+          "outcome": "failure",
+          "src": "assets/videos/multiview/block-rlt-display.mp4",
+          "poster": "assets/videos/multiview/block-rlt-display.webp",
+          "views": [
+            "global",
+            "left_wrist",
+            "right_wrist"
+          ],
+          "width": 1920,
+          "height": 360,
+          "duration": 27.066666666666666
+        },
+        {
+          "method": "Sight-RLT",
+          "label": "Sight-RLT",
+          "trial": 29,
+          "outcome": "success",
+          "src": "assets/videos/multiview/block-sight-rlt-display.mp4",
+          "poster": "assets/videos/multiview/block-sight-rlt-display.webp",
+          "views": [
+            "global",
+            "left_wrist",
+            "right_wrist"
+          ],
+          "width": 1920,
+          "height": 360,
+          "duration": 30.533333333333335
+        }
+      ]
+    },
+    {
+      "id": "charger",
+      "name": "Charger",
+      "clips": [
+        {
+          "method": "π₀.₅",
+          "label": "π₀.₅ · SFT",
+          "trial": 17,
+          "outcome": "failure",
+          "src": "assets/videos/multiview/charger-sft-display.mp4",
+          "poster": "assets/videos/multiview/charger-sft-display.webp",
+          "views": [
+            "global",
+            "left_wrist",
+            "right_wrist"
+          ],
+          "width": 1152,
+          "height": 216,
+          "duration": 25.066666666666666
+        },
+        {
+          "method": "RLT",
+          "label": "RLT",
+          "trial": 17,
+          "outcome": "failure",
+          "src": "assets/videos/multiview/charger-rlt-display.mp4",
+          "poster": "assets/videos/multiview/charger-rlt-display.webp",
+          "views": [
+            "global",
+            "left_wrist",
+            "right_wrist"
+          ],
+          "width": 1152,
+          "height": 216,
+          "duration": 11.9
+        },
+        {
+          "method": "Sight-RLT",
+          "label": "Sight-RLT",
+          "trial": 17,
+          "outcome": "success",
+          "src": "assets/videos/multiview/charger-sight-rlt-display.mp4",
+          "poster": "assets/videos/multiview/charger-sight-rlt-display.webp",
+          "views": [
+            "global",
+            "left_wrist",
+            "right_wrist"
+          ],
+          "width": 1152,
+          "height": 216,
+          "duration": 11.266666666666667
+        }
+      ]
+    },
+    {
+      "id": "cable",
+      "name": "Cable",
+      "clips": [
+        {
+          "method": "π₀.₅",
+          "label": "π₀.₅ · SFT",
+          "trial": 30,
+          "outcome": "failure",
+          "src": "assets/videos/multiview/cable-sft-display.mp4",
+          "poster": "assets/videos/multiview/cable-sft-display.webp",
+          "views": [
+            "global",
+            "left_wrist"
+          ],
+          "width": 1280,
+          "height": 360,
+          "duration": 17.733333333333334
+        },
+        {
+          "method": "RLT",
+          "label": "RLT",
+          "trial": 30,
+          "outcome": "failure",
+          "src": "assets/videos/multiview/cable-rlt-display.mp4",
+          "poster": "assets/videos/multiview/cable-rlt-display.webp",
+          "views": [
+            "global",
+            "left_wrist"
+          ],
+          "width": 1280,
+          "height": 360,
+          "duration": 18.0
+        },
+        {
+          "method": "Sight-RLT",
+          "label": "Sight-RLT",
+          "trial": 30,
+          "outcome": "success",
+          "src": "assets/videos/multiview/cable-sight-rlt-display.mp4",
+          "poster": "assets/videos/multiview/cable-sight-rlt-display.webp",
+          "views": [
+            "global",
+            "left_wrist"
+          ],
+          "width": 1280,
+          "height": 360,
+          "duration": 18.366666666666667
+        }
+      ]
+    }
+  ]
+}

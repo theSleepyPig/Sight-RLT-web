@@ -1,0 +1,99 @@
+{
+  "tasks": [
+    {
+      "id": "cable",
+      "name": "Cable",
+      "src": "assets/videos/all-eval/cable-all-eval.mp4",
+      "poster": "assets/videos/all-eval/cable-all-eval.webp",
+      "width": 1920,
+      "height": 1116,
+      "duration": 25.333333333333332,
+      "fps": 12,
+      "trials": 90,
+      "view": "left_wrist",
+      "sha256": "5eae4719be7eab1434503bf55704089fbad0b63dd46ab3c09eca005be4de49c4",
+      "bytes": 6356384,
+      "methods": [
+        {
+          "name": "\u03c0\u2080.\u2085 \u00b7 SFT",
+          "successes": 11,
+          "trials": 30
+        },
+        {
+          "name": "RLT",
+          "successes": 20,
+          "trials": 30
+        },
+        {
+          "name": "Sight-RLT",
+          "successes": 25,
+          "trials": 30
+        }
+      ]
+    },
+    {
+      "id": "charger",
+      "name": "Charger",
+      "src": "assets/videos/all-eval/charger-all-eval-v2.mp4",
+      "poster": "assets/videos/all-eval/charger-all-eval.webp",
+      "width": 1920,
+      "height": 1116,
+      "duration": 26.25,
+      "fps": 12,
+      "trials": 90,
+      "view": "right_wrist",
+      "sha256": "a774971a8bfb0e992610fdf6c0498e84acb24516338035595e8c3b71bd77084c",
+      "bytes": 2188730,
+      "methods": [
+        {
+          "name": "\u03c0\u2080.\u2085 \u00b7 SFT",
+          "successes": 12,
+          "trials": 30
+        },
+        {
+          "name": "RLT",
+          "successes": 19,
+          "trials": 30
+        },
+        {
+          "name": "Sight-RLT",
+          "successes": 22,
+          "trials": 30
+        }
+      ],
+      "fullRecording": "assets/videos/all-eval/charger-all-eval.mp4"
+    },
+    {
+      "id": "block",
+      "name": "Block",
+      "src": "assets/videos/all-eval/block-all-eval-v2.mp4",
+      "poster": "assets/videos/all-eval/block-all-eval-v2.webp",
+      "width": 1920,
+      "height": 1116,
+      "duration": 11.5,
+      "fps": 12,
+      "trials": 90,
+      "view": "right_wrist",
+      "sha256": "9851b449a611728faf893d47b80c335e31cf4cb5fc2274d4599693cd443131fb",
+      "bytes": 2360909,
+      "methods": [
+        {
+          "name": "\u03c0\u2080.\u2085 \u00b7 SFT",
+          "successes": 7,
+          "trials": 30
+        },
+        {
+          "name": "RLT",
+          "successes": 9,
+          "trials": 30
+        },
+        {
+          "name": "Sight-RLT",
+          "successes": 14,
+          "trials": 30
+        }
+      ],
+      "fullRecording": "assets/videos/all-eval/block-all-eval.mp4"
+    }
+  ]
+}

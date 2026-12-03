@@ -1,0 +1,75 @@
+{
+  "result": "passed",
+  "checked": [
+    {
+      "task": "block",
+      "videos": [
+        {
+          "src": "assets/videos/multiview/block-sft-display.mp4",
+          "duration": 42.8,
+          "width": 1920,
+          "height": 360
+        },
+        {
+          "src": "assets/videos/multiview/block-rlt-display.mp4",
+          "duration": 27.066667,
+          "width": 1920,
+          "height": 360
+        },
+        {
+          "src": "assets/videos/multiview/block-sight-rlt-display.mp4",
+          "duration": 30.533008,
+          "width": 1920,
+          "height": 360
+        }
+      ]
+    },
+    {
+      "task": "charger",
+      "videos": [
+        {
+          "src": "assets/videos/multiview/charger-sft-display.mp4",
+          "duration": 25.066667,
+          "width": 1152,
+          "height": 216
+        },
+        {
+          "src": "assets/videos/multiview/charger-rlt-display.mp4",
+          "duration": 11.9,
+          "width": 1152,
+          "height": 216
+        },
+        {
+          "src": "assets/videos/multiview/charger-sight-rlt-display.mp4",
+          "duration": 11.266016,
+          "width": 1152,
+          "height": 216
+        }
+      ]
+    },
+    {
+      "task": "cable",
+      "videos": [
+        {
+          "src": "assets/videos/multiview/cable-sft-display.mp4",
+          "duration": 17.733333,
+          "width": 1280,
+          "height": 360
+        },
+        {
+          "src": "assets/videos/multiview/cable-rlt-display.mp4",
+          "duration": 18,
+          "width": 1280,
+          "height": 360
+        },
+        {
+          "src": "assets/videos/multiview/cable-sight-rlt-display.mp4",
+          "duration": 18.366667,
+          "width": 1280,
+          "height": 360
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
