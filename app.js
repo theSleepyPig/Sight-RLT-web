@@ -4,6 +4,51 @@ const $ = (selector) => document.querySelector(selector);
 let results;
 let videos;
 
+// Download successive sections even when the visitor stays at the top.
+// A bounded wait also lets the queue continue if a network request stalls.
+let mediaQueue = Promise.resolve();
+function waitForVideoBuffer(video, signal) {
+  return new Promise(resolve => {
+    const events = ['progress', 'loadedmetadata', 'canplaythrough', 'suspend', 'error'];
+    const timer = setTimeout(finish, 15000);
+    function finish() {
+      clearTimeout(timer);
+      events.forEach(event => video.removeEventListener(event, check));
+      signal.removeEventListener('abort', finish);
+      resolve();
+    }
+    function check(event) {
+      const buffered = video.buffered;
+      const complete = Number.isFinite(video.duration) && buffered.length > 0 &&
+        buffered.start(0) < .1 && buffered.end(buffered.length - 1) >= video.duration - .1;
+      // Browsers may suspend a preload after buffering enough to play through.
+      if (complete || video.error || signal.aborted || !video.getAttribute('src') ||
+          (event?.type === 'suspend' && video.readyState === HTMLMediaElement.HAVE_ENOUGH_DATA)) finish();
+    }
+    events.forEach(event => video.addEventListener(event, check));
+    signal.addEventListener('abort', finish, {once: true});
+    check();
+  });
+}
+
+function activateMedia(media) {
+  media.forEach(video => {
+    video.preload = 'auto';
+    video.src = video.dataset.src;
+    video.load();
+  });
+}
+
+function queueVideoBatch(media, start = () => activateMedia(media)) {
+  const controller = new AbortController();
+  mediaQueue = mediaQueue.then(async () => {
+    if (controller.signal.aborted || media.some(video => !video.isConnected)) return;
+    start();
+    await Promise.all(media.map(video => waitForVideoBuffer(video, controller.signal)));
+  });
+  return () => controller.abort();
+}
+
 function element(tag, text, className) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -60,6 +105,7 @@ let allEvalPromise;
 let evaluationTask = 'cable';
 let videoMode = 'cable';
 let restartComparison;
+let cancelQueuedComparison = () => {};
 
 function visibleVideos() { return [...document.querySelectorAll('#video-grid video')]; }
 
@@ -107,7 +153,8 @@ function synchronizeComparison(media, generation) {
   startWhenReady();
 }
 
-function renderVideos(key) {
+function renderVideos(key, queued = false) {
+  cancelQueuedComparison();
   videoMode = key;
   restartComparison = undefined;
   $('#play-all').hidden = key !== 'all';
@@ -133,8 +180,8 @@ function renderVideos(key) {
     const frame = element('div', undefined, 'video-frame');
     frame.style.aspectRatio = `${clip.width} / ${clip.height}`;
     const video = element('video');
-    video.src = clip.src; video.playsInline = true; video.disablePictureInPicture = true;
-    video.muted = true; video.preload = 'auto'; video.poster = clip.poster;
+    video.dataset.src = clip.src; video.playsInline = true; video.disablePictureInPicture = true;
+    video.muted = true; video.preload = 'none'; video.poster = clip.poster;
     video.setAttribute('aria-label', `${task.name}, ${clip.label}, episode ${clip.trial}, ${clip.outcome}, multiple camera views`);
     video.addEventListener('error', () => {
       if (video.getAttribute('src')) $('#playback-status').textContent = 'A video could not load. Refresh the page to retry.';
@@ -149,9 +196,13 @@ function renderVideos(key) {
   });
   $('#video-grid').replaceChildren(...rows);
   synchronizeComparison(visibleVideos(), generation);
+  const media = visibleVideos();
+  if (queued) cancelQueuedComparison = queueVideoBatch(media);
+  else activateMedia(media); // An explicit task selection need not wait for the queue.
 }
 
 async function renderAllEval(key) {
+  cancelQueuedComparison();
   evaluationTask = key;
   const generation = ++videoGeneration;
   visibleVideos().forEach(v => {v.pause(); v.removeAttribute('src'); v.load();});
@@ -233,9 +284,10 @@ function setupTrialStrip() {
   const video = $('.trial-strip video');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
+  let enabled = false;
 
   function update() {
-    if (!visible || reducedMotion.matches || document.hidden) {
+    if (!enabled || !visible || reducedMotion.matches || document.hidden) {
       video.pause();
       if (reducedMotion.matches && video.hasAttribute('src')) {
         video.removeAttribute('src');
@@ -253,14 +305,21 @@ function setupTrialStrip() {
     update();
   }).observe(video);
   update();
+  return () => {
+    enabled = true;
+    if (!reducedMotion.matches) activateMedia([video]);
+    update();
+  };
 }
 
 async function init() {
-  setupTrialStrip();
+  const activateTrialStrip = setupTrialStrip();
   document.querySelectorAll('.robot-demos video').forEach(video => {
     video.defaultPlaybackRate = 2;
     video.playbackRate = 2;
   });
+  queueVideoBatch([...document.querySelectorAll('.robot-demos video')], () => {});
+  queueVideoBatch([$('.trial-strip video')], activateTrialStrip);
   try {
     [results, videos] = await Promise.all(['data/results.json', 'data/videos.json'].map(async url => {
       const response = await fetch(`${url}?v=20261120-episodes`, {cache: 'no-store'});
@@ -270,7 +329,7 @@ async function init() {
     renderBenchmark('seen');
     $('#simulation-protocol').textContent = results.simulation_protocol;
     $('#real-table').replaceChildren(resultsTable(results.real_world, 1));
-    renderVideos('cable');
+    renderVideos('cable', true);
     const table = element('table', undefined, 'ablation-table');
     table.append(element('caption', 'Readout and fusion ablation: mean success rate (%)', 'sr-only'));
     const head = table.createTHead().insertRow();
@@ -302,6 +361,8 @@ async function init() {
     $('#load-error').hidden = false;
     console.error(error);
   }
+  queueVideoBatch([...document.querySelectorAll('.whiteboard-pair video')]);
+  queueVideoBatch([...document.querySelectorAll('.task-gallery video')]);
   const navLinks = [...document.querySelectorAll('.nav-links a')];
   const sections = navLinks.map(link => document.getElementById(link.hash.slice(1)));
   let scheduled = false;
