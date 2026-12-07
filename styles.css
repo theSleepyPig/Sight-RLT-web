@@ -277,5 +277,6 @@
 
 .paper-link{background:#202329;color:#fff}
 .paper-link:hover{background:#363b43}
+.citation-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .citation-bibtex{margin-top:24px;padding:24px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 .citation-bibtex code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
