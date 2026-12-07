@@ -4,7 +4,7 @@ Official project website for **Sight-RLT — Control-Oriented RL Tokens from Vis
 
 The website presents the method, ManiSkill-Fine benchmark, real-world robot demonstrations, evaluation results, and analysis.
 
-Paper, research code, and citation information are coming soon.
+[Read the paper on arXiv](https://arxiv.org/abs/2612.07033). Research code is coming soon.
 
 ## Local preview
 
@@ -24,4 +24,14 @@ The preview server binds to localhost. When running on a remote machine, forward
 
 ## Citing
 
-Coming soon
+```bibtex
+@misc{huang2026sightrltcontrolorientedrltokens,
+  title={Sight-RLT: Control-Oriented RL Tokens from Vision-Language-Action Models},
+  author={Zixuan Huang and Yanxiang Ma and Jianyuan Guo and Jiaqi Liu and Leyang Wang and Jiahang Bai and Ze Chen and Kaixin Liu and Erjin Zhou and Chang Xu},
+  year={2026},
+  eprint={2612.07033},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.07033},
+}
+```

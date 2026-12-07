@@ -9,15 +9,15 @@
           "label": "π₀.₅ · SFT",
           "trial": 30,
           "outcome": "failure",
-          "src": "assets/videos/multiview/block-sft-display.mp4",
-          "poster": "assets/videos/multiview/block-sft-display.webp",
+          "src": "assets/videos/multiview/block-sft-vertical.mp4",
+          "poster": "assets/videos/multiview/block-sft-vertical.webp",
           "views": [
             "global",
             "left_wrist",
             "right_wrist"
           ],
-          "width": 1920,
-          "height": 360,
+          "width": 640,
+          "height": 1096,
           "duration": 42.8
         },
         {
@@ -25,15 +25,15 @@
           "label": "RLT",
           "trial": 30,
           "outcome": "failure",
-          "src": "assets/videos/multiview/block-rlt-display.mp4",
-          "poster": "assets/videos/multiview/block-rlt-display.webp",
+          "src": "assets/videos/multiview/block-rlt-vertical.mp4",
+          "poster": "assets/videos/multiview/block-rlt-vertical.webp",
           "views": [
             "global",
             "left_wrist",
             "right_wrist"
           ],
-          "width": 1920,
-          "height": 360,
+          "width": 640,
+          "height": 1096,
           "duration": 27.066666666666666
         },
         {
@@ -41,15 +41,15 @@
           "label": "Sight-RLT",
           "trial": 29,
           "outcome": "success",
-          "src": "assets/videos/multiview/block-sight-rlt-display.mp4",
-          "poster": "assets/videos/multiview/block-sight-rlt-display.webp",
+          "src": "assets/videos/multiview/block-sight-rlt-vertical.mp4",
+          "poster": "assets/videos/multiview/block-sight-rlt-vertical.webp",
           "views": [
             "global",
             "left_wrist",
             "right_wrist"
           ],
-          "width": 1920,
-          "height": 360,
+          "width": 640,
+          "height": 1096,
           "duration": 30.533333333333335
         }
       ]
@@ -63,15 +63,15 @@
           "label": "π₀.₅ · SFT",
           "trial": 17,
           "outcome": "failure",
-          "src": "assets/videos/multiview/charger-sft-display.mp4",
-          "poster": "assets/videos/multiview/charger-sft-display.webp",
+          "src": "assets/videos/multiview/charger-sft-vertical.mp4",
+          "poster": "assets/videos/multiview/charger-sft-vertical.webp",
           "views": [
             "global",
             "left_wrist",
             "right_wrist"
           ],
-          "width": 1152,
-          "height": 216,
+          "width": 384,
+          "height": 664,
           "duration": 25.066666666666666
         },
         {
@@ -79,15 +79,15 @@
           "label": "RLT",
           "trial": 17,
           "outcome": "failure",
-          "src": "assets/videos/multiview/charger-rlt-display.mp4",
-          "poster": "assets/videos/multiview/charger-rlt-display.webp",
+          "src": "assets/videos/multiview/charger-rlt-vertical.mp4",
+          "poster": "assets/videos/multiview/charger-rlt-vertical.webp",
           "views": [
             "global",
             "left_wrist",
             "right_wrist"
           ],
-          "width": 1152,
-          "height": 216,
+          "width": 384,
+          "height": 664,
           "duration": 11.9
         },
         {
@@ -95,15 +95,15 @@
           "label": "Sight-RLT",
           "trial": 17,
           "outcome": "success",
-          "src": "assets/videos/multiview/charger-sight-rlt-display.mp4",
-          "poster": "assets/videos/multiview/charger-sight-rlt-display.webp",
+          "src": "assets/videos/multiview/charger-sight-rlt-vertical.mp4",
+          "poster": "assets/videos/multiview/charger-sight-rlt-vertical.webp",
           "views": [
             "global",
             "left_wrist",
             "right_wrist"
           ],
-          "width": 1152,
-          "height": 216,
+          "width": 384,
+          "height": 664,
           "duration": 11.266666666666667
         }
       ]
@@ -117,14 +117,14 @@
           "label": "π₀.₅ · SFT",
           "trial": 30,
           "outcome": "failure",
-          "src": "assets/videos/multiview/cable-sft-display.mp4",
-          "poster": "assets/videos/multiview/cable-sft-display.webp",
+          "src": "assets/videos/multiview/cable-sft-vertical.mp4",
+          "poster": "assets/videos/multiview/cable-sft-vertical.webp",
           "views": [
             "global",
             "left_wrist"
           ],
-          "width": 1280,
-          "height": 360,
+          "width": 640,
+          "height": 728,
           "duration": 17.733333333333334
         },
         {
@@ -132,14 +132,14 @@
           "label": "RLT",
           "trial": 30,
           "outcome": "failure",
-          "src": "assets/videos/multiview/cable-rlt-display.mp4",
-          "poster": "assets/videos/multiview/cable-rlt-display.webp",
+          "src": "assets/videos/multiview/cable-rlt-vertical.mp4",
+          "poster": "assets/videos/multiview/cable-rlt-vertical.webp",
           "views": [
             "global",
             "left_wrist"
           ],
-          "width": 1280,
-          "height": 360,
+          "width": 640,
+          "height": 728,
           "duration": 18.0
         },
         {
@@ -147,14 +147,14 @@
           "label": "Sight-RLT",
           "trial": 30,
           "outcome": "success",
-          "src": "assets/videos/multiview/cable-sight-rlt-display.mp4",
-          "poster": "assets/videos/multiview/cable-sight-rlt-display.webp",
+          "src": "assets/videos/multiview/cable-sight-rlt-vertical.mp4",
+          "poster": "assets/videos/multiview/cable-sight-rlt-vertical.webp",
           "views": [
             "global",
             "left_wrist"
           ],
-          "width": 1280,
-          "height": 360,
+          "width": 640,
+          "height": 728,
           "duration": 18.366666666666667
         }
       ]

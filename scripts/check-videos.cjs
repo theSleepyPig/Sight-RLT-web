@@ -19,6 +19,15 @@ const base = process.env.PREVIEW_URL || 'http://127.0.0.1:8765/';
       await page.click(`[data-task="${task.id}"]`);
       assert.equal(await page.locator('#video-grid .camera-captions span').count(), task.id === 'cable' ? 6 : 9);
       assert.deepEqual(await page.locator('#video-grid .trial-label').allTextContents(), task.clips.map(c => `Episode ${c.trial}`));
+      {
+        assert.equal(await page.locator('#video-note').textContent(), '');
+        const cards = await page.locator('#video-grid .video-card').evaluateAll(nodes => nodes.map(n => {
+          const r = n.getBoundingClientRect(); return {x:r.x, y:r.y, bottom:r.bottom};
+        }));
+        assert.ok(cards.every(c => Math.abs(c.y - cards[0].y) < 1));
+        assert.ok(cards[0].x < cards[1].x && cards[1].x < cards[2].x);
+        assert.ok(cards[0].bottom - cards[0].y < 700);
+      }
       assert.equal(await page.locator('#play-all').isVisible(), false);
       await page.waitForFunction(() => [...document.querySelectorAll('#video-grid video')].every(v => v.currentTime > .15 && v.videoWidth > 0 && !v.paused));
       assert.ok(await page.locator('#video-grid video').evaluateAll(vs => vs.every(v => !v.controls && !v.loop && !v.error)));

@@ -20,8 +20,8 @@
     }
   </script>
   <link rel="icon" href="assets/favicon.svg?v=20261203-gold-eye" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261125-citation-nav">
-  <script src="app.js?v=20261203-first-screen-batch" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261207-paper">
+  <script src="app.js?v=20261206-comparison-columns" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -62,7 +62,7 @@
           <span><sup>†</sup> Corresponding authors</span>
         </p>
         <div class="hero-actions">
-          <button class="button coming-soon" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg> Paper <span>Coming soon</span></button>
+          <a class="button paper-link" href="https://arxiv.org/abs/2612.07033" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg> Paper</a>
           <button class="button coming-soon" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg> Code <span>Coming soon</span></button>
           <a class="button secondary" href="#real-robot">Real robot comparison <span aria-hidden="true">↓</span></a>
         </div>
@@ -176,7 +176,7 @@
           </div>
           <div class="video-grid" id="video-grid"></div>
         </div>
-        <p class="video-note" id="video-note">Selected episodes at recorded speed. Camera views may differ by a few frames.</p>
+        <p class="video-note" id="video-note"></p>
         <div class="results-header"><h3>Real-world success rates (%)</h3></div>
         <div class="table-scroll" id="real-table"></div>
         <section class="whiteboard-comparison" aria-labelledby="additional-try">
@@ -234,7 +234,15 @@
     <section class="band section" id="citation" aria-labelledby="citation-title">
       <div class="wrap">
         <h2 id="citation-title">Citation</h2>
-        <p class="lead">Coming soon</p>
+        <pre class="citation-bibtex"><code>@misc{huang2026sightrltcontrolorientedrltokens,
+  title={Sight-RLT: Control-Oriented RL Tokens from Vision-Language-Action Models},
+  author={Zixuan Huang and Yanxiang Ma and Jianyuan Guo and Jiaqi Liu and Leyang Wang and Jiahang Bai and Ze Chen and Kaixin Liu and Erjin Zhou and Chang Xu},
+  year={2026},
+  eprint={2612.07033},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.07033},
+}</code></pre>
       </div>
     </section>
   </main>

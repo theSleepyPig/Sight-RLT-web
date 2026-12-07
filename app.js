@@ -99,7 +99,6 @@ const successCriteria = {
   charger: 'A trial succeeds if the charger remains fully inserted in the socket after the gripper releases it.',
   block: 'After the gripper releases the green block, an operator lifts it. The trial succeeds if the orange block stays attached.'
 };
-const selectedVideoNote = $('#video-note').textContent;
 let videoGeneration = 0;
 let allEvalPromise;
 let evaluationTask = 'cable';
@@ -160,8 +159,9 @@ function renderVideos(key, queued = false) {
   $('#play-all').hidden = key !== 'all';
   $('#all-eval-options').hidden = key !== 'all';
   $('#restart-all').textContent = key === 'all' ? 'Reset' : 'Reset all';
+  $('#video-grid').classList.toggle('comparison-columns', key !== 'all');
   if (key === 'all') { renderAllEval(evaluationTask); return; }
-  $('#video-note').textContent = selectedVideoNote;
+  $('#video-note').textContent = '';
   const task = videos.tasks.find(t => t.id === key);
   const generation = ++videoGeneration;
   visibleVideos().forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
@@ -189,9 +189,13 @@ function renderVideos(key, queued = false) {
     frame.append(video);
     article.append(frame);
     const cameras = element('div', undefined, 'camera-captions');
-    cameras.style.gridTemplateColumns = `repeat(${clip.views.length}, 1fr)`;
-    clip.views.forEach(view => cameras.append(element('span', viewNames[view])));
-    article.append(cameras);
+    const viewHeight = (clip.height - 8 * (clip.views.length - 1)) / clip.views.length;
+    clip.views.forEach((view, i) => {
+      const caption = element('span', viewNames[view]);
+      caption.style.top = `calc(${100 * i * (viewHeight + 8) / clip.height}% + 8px)`;
+      cameras.append(caption);
+    });
+    frame.append(cameras);
     return article;
   });
   $('#video-grid').replaceChildren(...rows);
