@@ -4,7 +4,7 @@ Official project website for **Sight-RLT — Control-Oriented RL Tokens from Vis
 
 The website presents the method, ManiSkill-Fine benchmark, real-world robot demonstrations, evaluation results, and analysis.
 
-[Read the paper on arXiv](https://arxiv.org/abs/2612.07033). Research code is coming soon.
+[Paper](https://arxiv.org/abs/2612.07033) · [Code](https://github.com/theSleepyPig/Sight-RLT)
 
 ## Local preview
 
